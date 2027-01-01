@@ -1,0 +1,1587 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Role-based access control document granting Karierku CMS permissions.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Verified email address of the admin."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the admin."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "editor", "viewer"],
+          "description": "Access level inside the Karierku Admin CMS."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "CmsItem": {
+      "title": "CMS Menu Item",
+      "description": "Editable product, certification, consulting, or service menu item displayed on the Karierku landing page.",
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "enum": ["bnsp_overview", "bnsp_scheme", "hr_services", "consulting_software"],
+          "description": "Target website menu section."
+        },
+        "displayOrder": {
+          "type": "integer",
+          "description": "Sort order within the section (0 to 1000)."
+        },
+        "numberLabel": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Short display index or label (e.g. 01. or UTAMA)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Item display title."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Secondary subtitle line."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Main description shown above the brochure."
+        },
+        "promoPrice": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional promo price label."
+        },
+        "originalPrice": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional regular price label."
+        },
+        "flyerImageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^/assets/[^\\s]+$|^https://[^\\s]+$",
+          "description": "Relative local asset path or HTTPS brochure image URL."
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https://[^\\s]+$",
+          "description": "HTTPS link to the official Instagram post."
+        },
+        "interest": {
+          "type": "string",
+          "enum": ["pelatihan", "seminar", "webinar", "event", "kemitraan"],
+          "description": "Default consultation/registration interest category."
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Button label on the public card."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether visible on the public website."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "section",
+        "displayOrder",
+        "numberLabel",
+        "title",
+        "subtitle",
+        "description",
+        "promoPrice",
+        "originalPrice",
+        "flyerImageUrl",
+        "instagramUrl",
+        "interest",
+        "ctaLabel",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Event2027": {
+      "title": "Event 2027",
+      "description": "Master planning record for Karierku training, seminar, webinar, or flagship event in 2027.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user who created the event plan."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "description": "Event title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["pelatihan", "seminar", "webinar", "event"],
+          "description": "Program category."
+        },
+        "format": {
+          "type": "string",
+          "enum": ["offline", "online", "hybrid"],
+          "description": "Delivery format."
+        },
+        "quarter": {
+          "type": "string",
+          "enum": ["Q1", "Q2", "Q3", "Q4"],
+          "description": "Quarter in 2027."
+        },
+        "month": {
+          "type": "integer",
+          "description": "Month number (1-12) in 2027."
+        },
+        "dateStart": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^2027-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "Start date in YYYY-MM-DD format within 2027."
+        },
+        "dateEnd": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^2027-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "End date in YYYY-MM-DD format within 2027."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Venue city, building, or online platform."
+        },
+        "speakerOrPartner": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Keynote speaker, mentor, or co-organizer."
+        },
+        "picName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Person in charge from Karierku team."
+        },
+        "targetAudience": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Primary participant segment."
+        },
+        "targetAttendees": {
+          "type": "integer",
+          "description": "Planned participant count (1 to 100000)."
+        },
+        "budgetIdr": {
+          "type": "integer",
+          "description": "Estimated budget in Indonesian Rupiah (0 to 10000000000)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["rencana", "persiapan", "terjadwal", "selesai"],
+          "description": "Current planning lifecycle stage."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Program objectives and agenda overview."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether visible on the public 2027 landing calendar."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "format",
+        "quarter",
+        "month",
+        "dateStart",
+        "dateEnd",
+        "location",
+        "speakerOrPartner",
+        "picName",
+        "targetAudience",
+        "targetAttendees",
+        "budgetIdr",
+        "status",
+        "summary",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Event proposal, speaker submission, or partnership inquiry submitted from the landing page.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Sender full name."
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Company, campus, or community name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Contact email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Optional WhatsApp or phone number."
+        },
+        "interestType": {
+          "type": "string",
+          "enum": ["pelatihan", "seminar", "webinar", "event", "kemitraan"],
+          "description": "Collaboration or program type."
+        },
+        "preferredQuarter": {
+          "type": "string",
+          "enum": ["Q1", "Q2", "Q3", "Q4", "fleksibel"],
+          "description": "Preferred quarter in 2027."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "Proposal or inquiry details."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["baru", "ditinjau", "dijadwalkan"],
+          "description": "Admin triage status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp."
+        }
+      },
+      "required": [
+        "fullName",
+        "organization",
+        "email",
+        "phone",
+        "interestType",
+        "preferredQuarter",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Registration": {
+      "title": "Participant Registration",
+      "description": "Participant registration selecting a Karierku training, BNSP certification scheme, seminar, webinar, or event package.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Participant full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Participant email address."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32,
+          "description": "Participant WhatsApp or phone number."
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Optional company, campus, or community name."
+        },
+        "programType": {
+          "type": "string",
+          "enum": ["sertifikasi_bnsp", "pelatihan", "seminar", "webinar", "event"],
+          "description": "Selected program category."
+        },
+        "selectedPackage": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Exact selected training/certification/event package name."
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional linked 2027 event ID."
+        },
+        "attendanceMode": {
+          "type": "string",
+          "enum": ["offline", "online", "hybrid"],
+          "description": "Preferred attendance mode."
+        },
+        "participantCount": {
+          "type": "integer",
+          "description": "Number of participants (1 to 500)."
+        },
+        "preferredSchedule": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Preferred quarter or batch schedule."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional notes or special requests."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["baru", "terkonfirmasi", "terdaftar", "dibatalkan"],
+          "description": "Admin verification status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server registration timestamp."
+        }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "phone",
+        "organization",
+        "programType",
+        "selectedPackage",
+        "eventId",
+        "attendanceMode",
+        "participantCount",
+        "preferredSchedule",
+        "notes",
+        "status",
+        "createdAt"
+      ]
+    },
+    "JobVacancy": {
+      "title": "Job Vacancy",
+      "description": "Job vacancy posting created by Karierku admins or authorized editors for the public Job Portal.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin/editor who created the job posting."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "description": "Job position title."
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Hiring company or organization name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["hr_admin", "it_digital", "sales_marketing", "finance", "operations", "engineering", "lainnya"],
+          "description": "Job function category."
+        },
+        "employmentType": {
+          "type": "string",
+          "enum": ["full_time", "part_time", "contract", "internship", "freelance"],
+          "description": "Employment contract type."
+        },
+        "workMode": {
+          "type": "string",
+          "enum": ["onsite", "remote", "hybrid"],
+          "description": "Work arrangement mode."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "City, province, or remote label."
+        },
+        "salaryRange": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional salary range display label."
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^20[2-3][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "Application closing date in YYYY-MM-DD format."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200,
+          "description": "Role overview and key responsibilities."
+        },
+        "requirements": {
+          "type": "string",
+          "maxLength": 1200,
+          "description": "Candidate qualifications (newline separated points)."
+        },
+        "applyUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https://[^\\s]+$",
+          "description": "Optional HTTPS application form URL."
+        },
+        "applyEmail": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^$|^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Optional company HR recruitment email."
+        },
+        "applyWhatsapp": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^$|^[0-9+\\-\\s()]+$",
+          "description": "Optional company recruitment WhatsApp number."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["aktif", "draft", "ditutup"],
+          "description": "Publication lifecycle status."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether visible on the public Karierku Job Portal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "companyName",
+        "category",
+        "employmentType",
+        "workMode",
+        "location",
+        "salaryRange",
+        "deadline",
+        "summary",
+        "requirements",
+        "applyUrl",
+        "applyEmail",
+        "applyWhatsapp",
+        "status",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobApplication": {
+      "title": "Job Application",
+      "description": "Candidate application submitted directly through the public Karierku Job Portal for ATS review (PII-isolated).",
+      "type": "object",
+      "properties": {
+        "applicationNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40,
+          "pattern": "^APP-[0-9]{8}-[A-Z0-9]{4,8}$",
+          "description": "Unique human-readable application reference code."
+        },
+        "jobId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional linked jobVacancies document ID."
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Applied position title snapshot."
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Hiring company name snapshot."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Applicant full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Applicant email address."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[0-9+\\-\\s()]+$",
+          "description": "Applicant WhatsApp or phone number."
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Current city of residence."
+        },
+        "educationLevel": {
+          "type": "string",
+          "enum": ["SMA/SMK", "D3", "D4/S1", "S2", "S3", "Lainnya"],
+          "description": "Highest education level."
+        },
+        "institution": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "University or school name."
+        },
+        "major": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Academic major or field of study."
+        },
+        "graduationYear": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^[0-9]{4}$",
+          "description": "Graduation year (YYYY)."
+        },
+        "gpa": {
+          "type": "string",
+          "maxLength": 12,
+          "description": "Optional GPA or final score."
+        },
+        "experienceYears": {
+          "type": "integer",
+          "description": "Years of relevant work experience (0 to 50)."
+        },
+        "skills": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Comma-separated skills list."
+        },
+        "cvUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https://[^\\s]+$",
+          "description": "HTTPS link to candidate CV (e.g. Google Drive)."
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https://[^\\s]+$",
+          "description": "Optional HTTPS link to portfolio or LinkedIn."
+        },
+        "coverNote": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Brief self-introduction or motivation note."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["Website Karierku", "LinkedIn", "Instagram", "WhatsApp", "Referral", "Kampus", "Job Fair", "Lainnya"],
+          "description": "Candidate acquisition source."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["baru", "direview", "shortlist", "interview_hr", "psikotes", "interview_user", "offering", "diterima", "ditolak"],
+          "description": "ATS pipeline stage."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Internal recruiter evaluation score (0 to 100)."
+        },
+        "isFavorite": {
+          "type": "boolean",
+          "description": "Recruiter bookmark flag."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Internal recruiter review notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        },
+        "candidateUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional Firebase Auth UID of the candidate who owns this application."
+        },
+        "assignedTestId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional psychotest ID assigned by HR."
+        },
+        "assignedTestTitle": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Optional psychotest title snapshot."
+        }
+      },
+      "required": [
+        "applicationNumber",
+        "jobId",
+        "jobTitle",
+        "companyName",
+        "fullName",
+        "email",
+        "phone",
+        "city",
+        "educationLevel",
+        "institution",
+        "major",
+        "graduationYear",
+        "gpa",
+        "experienceYears",
+        "skills",
+        "cvUrl",
+        "portfolioUrl",
+        "coverNote",
+        "source",
+        "status",
+        "score",
+        "isFavorite",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobRequisition": {
+      "title": "Job Requisition",
+      "description": "Internal headcount planning request (Kebutuhan Rekrutmen) tracked in the Admin ATS.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Requisition tracking code (e.g. REQ-2027-001)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "description": "Requested position title."
+        },
+        "division": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Division or department name."
+        },
+        "subUnit": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Sub-unit or team."
+        },
+        "picName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Assigned recruiter or PIC."
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Primary hiring channel."
+        },
+        "targetHeadcount": {
+          "type": "integer",
+          "description": "Approved headcount target (1 to 1000)."
+        },
+        "fulfilledCount": {
+          "type": "integer",
+          "description": "Current hired count (0 to 1000)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "on_progress", "fulfilled"],
+          "description": "Fulfillment status."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Planning year (2024 to 2035)."
+        },
+        "month": {
+          "type": "integer",
+          "description": "Planning month (1 to 12)."
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^20[2-3][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "Target fulfillment date (YYYY-MM-DD)."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Additional requisition context."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "division",
+        "subUnit",
+        "picName",
+        "source",
+        "targetHeadcount",
+        "fulfilledCount",
+        "status",
+        "year",
+        "month",
+        "deadline",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterviewMeeting": {
+      "title": "Interview Meeting",
+      "description": "Scheduled interview or screening meeting linked to a candidate in the Admin ATS.",
+      "type": "object",
+      "properties": {
+        "applicationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional linked jobApplications document ID."
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Candidate full name."
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Target job position."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "description": "Meeting subject title."
+        },
+        "scheduledAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^20[2-3][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "Local ISO datetime (YYYY-MM-DDTHH:mm)."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["online", "offline"],
+          "description": "Online video call or onsite meeting."
+        },
+        "meetingLinkOrLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300,
+          "description": "HTTPS meeting link or office room address."
+        },
+        "participants": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Comma-separated interviewer / participant names."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["dijadwalkan", "selesai", "dibatalkan"],
+          "description": "Meeting lifecycle status."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Agenda or post-interview summary notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "applicationId",
+        "candidateName",
+        "jobTitle",
+        "title",
+        "scheduledAt",
+        "mode",
+        "meetingLinkOrLocation",
+        "participants",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareerArticle": {
+      "title": "Career Article",
+      "description": "Blog and career insight article managed from Admin CMS and displayed on the public site.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Article headline."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-friendly slug."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Tips Karier", "CV & Interview", "Dunia Kerja", "Sertifikasi HR", "Berita Karierku"],
+          "description": "Article topic category."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320,
+          "description": "Short summary card excerpt."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 12000,
+          "description": "Plain-text article body (paragraphs separated by blank lines)."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Author name."
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^/assets/[^\\s]+$|^https://[^\\s]+$",
+          "description": "Optional cover image path or HTTPS URL."
+        },
+        "publishedDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^20[2-3][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "Display publication date (YYYY-MM-DD)."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether visible on the public website."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "category",
+        "excerpt",
+        "content",
+        "author",
+        "coverImageUrl",
+        "publishedDate",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppSettings": {
+      "title": "Public App Settings",
+      "description": "Non-secret global portal metadata configured by Super Admin (no passwords or API tokens).",
+      "type": "object",
+      "properties": {
+        "appName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name of the portal."
+        },
+        "appUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^$|^https://[^\\s]+$",
+          "description": "Public HTTPS website URL."
+        },
+        "timezone": {
+          "type": "string",
+          "enum": ["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"],
+          "description": "Default operational timezone."
+        },
+        "defaultWhatsapp": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^$|^[0-9+\\-\\s()]+$",
+          "description": "Public recruitment WhatsApp number."
+        },
+        "defaultEmail": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^$|^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Public recruitment contact email."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "appName",
+        "appUrl",
+        "timezone",
+        "defaultWhatsapp",
+        "defaultEmail",
+        "updatedAt"
+      ]
+    },
+    "TurnoverRecord": {
+      "title": "Turnover & Retention Record",
+      "description": "Monthly division headcount, hires, resignations, and retention metrics (admin-only).",
+      "type": "object",
+      "properties": {
+        "year": { "type": "integer", "description": "Reporting year (2020-2035)." },
+        "month": { "type": "integer", "description": "Reporting month (1-12)." },
+        "division": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Division or department name." },
+        "headcountStart": { "type": "integer", "description": "Starting headcount (0-100000)." },
+        "newHires": { "type": "integer", "description": "New hires joined during the period." },
+        "resignations": { "type": "integer", "description": "Total exits during the period." },
+        "headcountEnd": { "type": "integer", "description": "Ending headcount (0-100000)." },
+        "voluntaryCount": { "type": "integer", "description": "Voluntary resignations count." },
+        "involuntaryCount": { "type": "integer", "description": "Involuntary terminations count." },
+        "topReason": { "type": "string", "maxLength": 160, "description": "Primary turnover reason." },
+        "notes": { "type": "string", "maxLength": 800, "description": "Optional retention commentary." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "year", "month", "division", "headcountStart", "newHires",
+        "resignations", "headcountEnd", "voluntaryCount", "involuntaryCount",
+        "topReason", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "Psychotest": {
+      "title": "Psychotest Package",
+      "description": "Reusable multiple-choice assessment or psychotest package managed in Admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["Kepribadian", "Logika & Numerik", "Verbal", "Kompetensi HR", "Umum"]
+        },
+        "description": { "type": "string", "maxLength": 600 },
+        "durationMinutes": { "type": "integer", "description": "Time limit in minutes (1-180)." },
+        "passingScore": { "type": "integer", "description": "Minimum passing score (0-100)." },
+        "questionsJson": { "type": "string", "minLength": 2, "maxLength": 20000, "description": "Serialized JSON array of up to 30 questions." },
+        "questionCount": { "type": "integer", "description": "Question count (0-30)." },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "category", "description", "durationMinutes", "passingScore",
+        "questionsJson", "questionCount", "isActive", "createdAt", "updatedAt"
+      ]
+    },
+    "TestSubmission": {
+      "title": "Psychotest Submission",
+      "description": "Candidate psychotest answers and auto-graded result (PII-isolated).",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "testTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "candidateName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "candidateEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "applicationNumber": { "type": "string", "maxLength": 40, "pattern": "^$|^APP-[0-9]{8}-[A-Z0-9]{4,8}$" },
+        "answersJson": { "type": "string", "minLength": 2, "maxLength": 8000 },
+        "autoScore": { "type": "integer" },
+        "maxScore": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "durationSeconds": { "type": "integer" },
+        "reviewerNotes": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "testId", "testTitle", "candidateName", "candidateEmail",
+        "applicationNumber", "answersJson", "autoScore", "maxScore",
+        "passed", "durationSeconds", "reviewerNotes", "createdAt"
+      ]
+    },
+    "CustomForm": {
+      "title": "Custom Form",
+      "description": "Configurable form schema for recruitment, feedback, events, or surveys.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "category": {
+          "type": "string",
+          "enum": ["Rekrutmen", "Feedback", "Event & Webinar", "Survei", "Lainnya"]
+        },
+        "fieldsJson": { "type": "string", "minLength": 2, "maxLength": 16000, "description": "Serialized JSON array of up to 25 field definitions." },
+        "fieldCount": { "type": "integer", "description": "Field count (0-25)." },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "description", "category", "fieldsJson",
+        "fieldCount", "isActive", "createdAt", "updatedAt"
+      ]
+    },
+    "CustomFormSubmission": {
+      "title": "Custom Form Submission",
+      "description": "Submitted response for a custom form (PII-isolated).",
+      "type": "object",
+      "properties": {
+        "formId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "formTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "respondentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "respondentEmail": { "type": "string", "maxLength": 160, "pattern": "^$|^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "answersJson": { "type": "string", "minLength": 2, "maxLength": 16000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["formId", "formTitle", "respondentName", "respondentEmail", "answersJson", "createdAt"]
+    },
+    "CandidateProfile": {
+      "title": "Candidate Profile",
+      "description": "Full candidate profile for Lamar Online account (Profil, Preferensi, Dokumen, Verifikasi, Visibilitas).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "phone": { "type": "string", "maxLength": 32, "pattern": "^$|^[0-9+\\-\\s()]+$" },
+        "city": { "type": "string", "maxLength": 100 },
+        "headline": { "type": "string", "maxLength": 140 },
+        "bio": { "type": "string", "maxLength": 1500 },
+        "educationLevel": { "type": "string", "enum": ["SMA/SMK", "D3", "D4/S1", "S2", "S3", "Lainnya"] },
+        "institution": { "type": "string", "maxLength": 140 },
+        "major": { "type": "string", "maxLength": 120 },
+        "graduationYear": { "type": "string", "maxLength": 10, "pattern": "^$|^[0-9]{4}$" },
+        "gpa": { "type": "string", "maxLength": 12 },
+        "experienceYears": { "type": "integer" },
+        "experienceSummary": { "type": "string", "maxLength": 2000 },
+        "skills": { "type": "string", "maxLength": 400 },
+        "certifications": { "type": "string", "maxLength": 500 },
+        "cvUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https://[^\\s]+$" },
+        "portfolioUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https://[^\\s]+$" },
+        "linkedinUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https://[^\\s]+$" },
+        "referencesText": { "type": "string", "maxLength": 600 },
+        "availability": { "type": "string", "maxLength": 60 },
+        "desiredRole": { "type": "string", "maxLength": 140 },
+        "desiredEmploymentType": { "type": "string", "maxLength": 60 },
+        "desiredLocation": { "type": "string", "maxLength": 120 },
+        "expectedSalary": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["public", "apply_only"] },
+        "openToWork": { "type": "boolean" },
+        "firstName": { "type": "string", "maxLength": 60 },
+        "lastName": { "type": "string", "maxLength": 60 },
+        "phoneCountryCode": { "type": "string", "maxLength": 10, "pattern": "^$|^\\+[0-9]{1,5}$" },
+        "photoUrl": { "type": "string", "maxLength": 35000, "pattern": "^$|^https://[^\\s]+$|^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$" },
+        "careerHistoryJson": { "type": "string", "maxLength": 20000 },
+        "educationsJson": { "type": "string", "maxLength": 10000 },
+        "certificationsJson": { "type": "string", "maxLength": 15000 },
+        "skillsListJson": { "type": "string", "maxLength": 4000 },
+        "languagesJson": { "type": "string", "maxLength": 4000 },
+        "instagramUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https://[^\\s]+$" },
+        "facebookUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https://[^\\s]+$" },
+        "otherSocialUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https://[^\\s]+$" },
+        "desiredRolesJson": { "type": "string", "maxLength": 4000 },
+        "desiredLocationsJson": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "fullName", "email", "phone", "city", "headline", "bio",
+        "educationLevel", "institution", "major", "graduationYear", "gpa",
+        "experienceYears", "experienceSummary", "skills", "certifications",
+        "cvUrl", "portfolioUrl", "linkedinUrl", "referencesText",
+        "availability", "desiredRole", "desiredEmploymentType",
+        "desiredLocation", "expectedSalary", "visibility", "openToWork",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ApplicationMessage": {
+      "title": "Application Chat Message",
+      "description": "Two-way HR and candidate chat message scoped to a specific job application.",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "candidateUid": { "type": "string", "maxLength": 128, "pattern": "^$|^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["admin", "candidate"] },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "isRead": { "type": "boolean" },
+        "readAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationId", "candidateUid", "senderRole", "senderName", "body", "createdAt"]
+    },
+    "SavedJob": {
+      "title": "Saved Job",
+      "description": "Job vacancy bookmarked by a logged-in candidate.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "location": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "jobId", "jobTitle", "companyName", "location", "createdAt"]
+    },
+    "CandidateResume": {
+      "title": "Candidate Uploaded Resume",
+      "description": "Uploaded CV/resume document stored in candidateProfiles/{uid}/resumes subcollection (max 1 MB per file; files >500KB are split into chunks subcollection).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "enum": ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "text/plain", "application/rtf", "text/rtf"] },
+        "sizeBytes": { "type": "integer" },
+        "dataUrl": { "type": "string", "maxLength": 700000 },
+        "chunkCount": { "type": "integer" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fileName", "mimeType", "sizeBytes", "dataUrl", "isDefault", "createdAt"]
+    },
+    "CandidateResumeChunk": {
+      "title": "Candidate Uploaded Resume Chunk",
+      "description": "Base64 payload slice for uploaded CV/resume files larger than 500 KB (up to 1 MB total).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "index": { "type": "integer" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 550000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "index", "data", "createdAt"]
+    },
+    "Company": {
+      "title": "Company Public Profile",
+      "description": "Public-safe company branding profile (no NPWP or private billing info).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "accountCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "regNumber": { "type": "string", "maxLength": 60 },
+        "logoUrl": { "type": "string", "maxLength": 65000 },
+        "bannerUrl": { "type": "string", "maxLength": 90000 },
+        "industry": { "type": "string", "maxLength": 80 },
+        "specialization": { "type": "string", "maxLength": 120 },
+        "size": { "type": "string", "maxLength": 60 },
+        "hqLocation": { "type": "string", "maxLength": 140 },
+        "website": { "type": "string", "maxLength": 300 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "mission": { "type": "string", "maxLength": 1000 },
+        "highlights": { "type": "string", "maxLength": 1500 },
+        "awards": { "type": "string", "maxLength": 1000 },
+        "culture": { "type": "string", "maxLength": 1500 },
+        "benefits": { "type": "string", "maxLength": 1500 },
+        "galleryUrlsJson": { "type": "string", "maxLength": 5000 },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "jobQuotaLimit": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "packageDuration": { "type": "string", "maxLength": 40 },
+        "packageBenefit": { "type": "string", "maxLength": 240 },
+        "packagePriceIdr": { "type": "integer", "minimum": 0, "maximum": 1000000000 },
+        "unitPriceIdr": { "type": "integer", "minimum": 0, "maximum": 100000000 },
+        "packageStartDate": { "type": "string", "maxLength": 10, "pattern": "^$|^20[2-3][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+        "packageEndDate": { "type": "string", "maxLength": 10, "pattern": "^$|^20[2-3][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+        "verificationNote": { "type": "string", "maxLength": 400 },
+        "verifiedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "accountCode", "regNumber", "logoUrl", "bannerUrl", "industry", "specialization", "size", "hqLocation", "website", "tagline", "description", "mission", "highlights", "awards", "culture", "benefits", "galleryUrlsJson", "status", "createdAt", "updatedAt"]
+    },
+    "CompanyBilling": {
+      "title": "Company Private Billing Record",
+      "description": "Strictly private NPWP, addresses, billing email, and primary contact info readable only by company members and Super Admin.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "npwp": { "type": "string", "maxLength": 40 },
+        "companyAddress": { "type": "string", "maxLength": 400 },
+        "billingAddress": { "type": "string", "maxLength": 400 },
+        "billingEmail": { "type": "string", "maxLength": 160 },
+        "primaryContactName": { "type": "string", "maxLength": 120 },
+        "primaryContactEmail": { "type": "string", "maxLength": 160 },
+        "primaryContactPhone": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "npwp", "companyAddress", "billingAddress", "billingEmail", "primaryContactName", "primaryContactEmail", "primaryContactPhone", "updatedAt"]
+    },
+    "EmployerUser": {
+      "title": "Employer Tenant Mapping",
+      "description": "O(1) RBAC mapping between Firebase Auth UID and company tenant.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 6, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "recruiter", "viewer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "companyId", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "CompanyMember": {
+      "title": "Company Team Member",
+      "description": "Employer team roster with granular permission flags.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^$|^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 6, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "recruiter", "viewer"] },
+        "isPrimaryContact": { "type": "boolean" },
+        "canPostJobs": { "type": "boolean" },
+        "canAccessAllJobs": { "type": "boolean" },
+        "canViewReports": { "type": "boolean" },
+        "canTalentSearch": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "invited"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "uid", "email", "displayName", "role", "isPrimaryContact", "canPostJobs", "canAccessAllJobs", "canViewReports", "canTalentSearch", "status", "createdAt", "updatedAt"]
+    },
+    "CompanyBrand": {
+      "title": "Company Brand Card",
+      "description": "Public-safe employer brand logo and cover image cards.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 40 },
+        "logoUrl": { "type": "string", "maxLength": 65000 },
+        "coverImageUrl": { "type": "string", "maxLength": 90000 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "name", "code", "logoUrl", "coverImageUrl", "isDefault", "createdAt", "updatedAt"]
+    },
+    "CompanyInvoice": {
+      "title": "Company Invoice",
+      "description": "Private billing invoice created and managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "description": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "dueDate": { "type": "string" },
+        "amountIdr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["unpaid", "paid", "expired"] },
+        "issuedAt": { "type": "string" },
+        "paidAt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "invoiceNumber", "description", "dueDate", "amountIdr", "status", "issuedAt", "paidAt", "createdAt", "updatedAt"]
+    },
+    "CompanyQuotaRequest": {
+      "title": "Company Job Quota Request",
+      "description": "Employer request for additional job posting quota/limit reviewed by Karierku Admin.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "requestedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestedByName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "currentLimit": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "requestedLimit": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "addedQuota": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "requestedPackageQuota": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "companyName", "requestedByUid", "requestedByName", "currentLimit", "requestedLimit", "reason", "status", "adminNote", "reviewedBy", "createdAt", "updatedAt"]
+    },
+    "CompanySupportMessage": {
+      "title": "Company Support Chat Message",
+      "description": "Real-time two-way support chat between Employer Portal and Karierku Super Admin.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "senderRole": { "type": "string", "enum": ["company", "admin"] },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "companyName", "senderRole", "senderUid", "senderName", "body", "isRead", "createdAt"]
+    },
+    "CandidateSupportMessage": {
+      "title": "Candidate Support Chat Message",
+      "description": "Real-time two-way support chat between Portal Pelamar candidates and Admin Web Karierku.",
+      "type": "object",
+      "properties": {
+        "candidateUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "candidateName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "candidateEmail": { "type": "string", "maxLength": 160, "pattern": "^$|^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "senderRole": { "type": "string", "enum": ["candidate", "admin"] },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["candidateUid", "candidateName", "candidateEmail", "senderRole", "senderUid", "senderName", "body", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Role-based Admin UID registry (super_admin, editor, viewer)."
+    },
+    "/cmsItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CmsItem" },
+      "description": "Editable website menu items for products, BNSP schemes, and consulting services."
+    },
+    "/events2027/{eventId}": {
+      "schema": { "$ref": "#/entities/Event2027" },
+      "description": "Karierku 2027 master event and education calendar."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Private PII-isolated partnership, contact, and event submission inbox."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Private PII-isolated participant registration inbox for trainings, seminars, webinars, events, and BNSP certifications."
+    },
+    "/jobVacancies/{jobId}": {
+      "schema": { "$ref": "#/entities/JobVacancy" },
+      "description": "Publicly browsable job vacancies managed from the Karierku Admin Web/CMS or Employer Portal."
+    },
+    "/jobApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Private PII-isolated candidate applications submitted via the public Job Portal for Admin and tenant Employer ATS review."
+    },
+    "/jobRequisitions/{reqId}": {
+      "schema": { "$ref": "#/entities/JobRequisition" },
+      "description": "Admin and tenant Employer headcount requisitions (Kebutuhan Rekrutmen)."
+    },
+    "/interviews/{meetingId}": {
+      "schema": { "$ref": "#/entities/InterviewMeeting" },
+      "description": "Admin and tenant Employer scheduled candidate interviews and meetings."
+    },
+    "/careerArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/CareerArticle" },
+      "description": "Public career blog and insight articles managed from Admin CMS."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Non-secret global portal metadata (doc id: public)."
+    },
+    "/turnoverRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/TurnoverRecord" },
+      "description": "Admin and tenant Employer monthly headcount, turnover, and retention snapshots per division."
+    },
+    "/psychotests/{testId}": {
+      "schema": { "$ref": "#/entities/Psychotest" },
+      "description": "Psychotest and competency assessment packages managed in Admin."
+    },
+    "/testSubmissions/{subId}": {
+      "schema": { "$ref": "#/entities/TestSubmission" },
+      "description": "PII-isolated candidate psychotest submissions and auto-graded scores."
+    },
+    "/customForms/{formId}": {
+      "schema": { "$ref": "#/entities/CustomForm" },
+      "description": "Custom dynamic forms managed in Admin."
+    },
+    "/customFormSubmissions/{subId}": {
+      "schema": { "$ref": "#/entities/CustomFormSubmission" },
+      "description": "PII-isolated responses submitted to custom forms."
+    },
+    "/candidateProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/CandidateProfile" },
+      "description": "Owner-scoped full candidate profiles for Lamar Online accounts; public visibility readable by verified employers."
+    },
+    "/candidateProfiles/{uid}/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/CandidateResume" },
+      "description": "Owner-scoped uploaded CV/resume files (max 1 MB per file) visible to owner, admins, and verified employers if profile is public."
+    },
+    "/candidateProfiles/{uid}/resumes/{resumeId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/CandidateResumeChunk" },
+      "description": "Owner-scoped base64 chunks for uploaded CV/resume files larger than 500 KB."
+    },
+    "/applicationMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ApplicationMessage" },
+      "description": "Two-way HR/Employer and candidate chatbox messages per application."
+    },
+    "/savedJobs/{savedId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "Bookmarked job vacancies owned by authenticated candidates."
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/Company" },
+      "description": "Public-safe company branding profiles."
+    },
+    "/companyBilling/{companyId}": {
+      "schema": { "$ref": "#/entities/CompanyBilling" },
+      "description": "Private company billing, NPWP, and primary contact records."
+    },
+    "/employerUsers/{uid}": {
+      "schema": { "$ref": "#/entities/EmployerUser" },
+      "description": "O(1) RBAC mapping of employer user UID to company tenant."
+    },
+    "/companyMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/CompanyMember" },
+      "description": "Employer team roster and granular permissions."
+    },
+    "/companyBrands/{brandId}": {
+      "schema": { "$ref": "#/entities/CompanyBrand" },
+      "description": "Public-safe company logo and brand cards."
+    },
+    "/companyInvoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/CompanyInvoice" },
+      "description": "Private billing invoices managed by Super Admin."
+    },
+    "/companyQuotaRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CompanyQuotaRequest" },
+      "description": "Employer job posting quota/limit increase requests."
+    },
+    "/companySupportMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CompanySupportMessage" },
+      "description": "Real-time two-way support chat messages between Perusahaan and Admin Web Karierku."
+    },
+    "/candidateSupportMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CandidateSupportMessage" },
+      "description": "Real-time two-way support chat messages between Pelamar and Admin Web Karierku."
+    }
+  }
+}

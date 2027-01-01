@@ -1,0 +1,6 @@
+{
+  "name": "Karierku — Master Event & Edukasi 2027",
+  "description": "Portal edukasi pelatihan, seminar, webinar, dan master perencanaan event Karierku 2027 dengan penerjemah suara langsung.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
